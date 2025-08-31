@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Love Rain 3D - Như Ý</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    height: 100vh;
+    overflow: hidden;
+    font-family: sans-serif;
+    perspective: 1000px; /* tạo chiều sâu 3D */
+  }
+  .falling {
+    position: absolute;
+    white-space: nowrap;
+    animation: fall linear forwards;
+    color: pink;
+    text-shadow: 0 0 15px rgba(255,105,180,1),
+                 0 0 25px rgba(255,105,180,0.8),
+                 0 0 40px rgba(255,105,180,0.6);
+    transform: rotateY(10deg) rotateX(8deg);
+  }
+  @keyframes fall {
+    0% { transform: translateY(-60px) translateZ(-150px) rotateY(10deg) rotateX(8deg); opacity: 1; }
+    100% { transform: translateY(110vh) translateZ(150px) rotateY(10deg) rotateX(8deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <script>
+    const messages = [
+      "Như Ý ❤",
+      "Cảm ơn vì em đã đến 💕",
+      "Anh sẽ luôn bên cạnh em 💖",
+      "Anh yêu em nhiều lắm 💓",
+      "Mãi bên em ❤",
+      "Em là tất cả của anh 💕",
+      "Yêu em vô cùng 💖",
+      "Trái tim anh thuộc về em 💘",
+      "Đừng buồn nữa nhé Như Ý 💞",
+      "Anh ở đây bên em ❤",
+      "Mọi chuyện rồi sẽ ổn thôi 💖",
+      "Em mạnh mẽ lắm ❤",
+      "Anh tin em vượt qua được tất cả 💕",
+      "❤","💖","💕","💘","💝","💞","💗"
+    ];
+    function createFalling() {
+      const span = document.createElement("span");
+      span.className = "falling";
+      span.innerText = messages[Math.floor(Math.random() * messages.length)];
+      span.style.left = Math.random() * window.innerWidth + "px";
+      span.style.fontSize = (24 + Math.random()*22) + "px"; // chữ to hơn
+      span.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(span);
+      setTimeout(() => span.remove(), 6000);
+    }
+    // Mật độ rất dày: 50ms 1 ký tự/trái tim
+    setInterval(createFalling, 50);
+  </script>
+</body>
+</html>
